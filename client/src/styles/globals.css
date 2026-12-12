@@ -616,6 +616,28 @@ textarea {
   margin-bottom: 22px;
 }
 
+.project-links {
+  display: flex;
+
+  gap: 14px;
+
+  margin-top: 16px;
+}
+
+.project-link {
+  color: var(--accent2);
+
+  font-family: var(--mono);
+
+  font-size: 0.7rem;
+
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: var(--accent);
+}
+
 .project-tech {
   padding: 5px 8px;
 

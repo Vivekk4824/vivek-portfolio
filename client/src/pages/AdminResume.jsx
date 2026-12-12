@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { uploadResume } from '../services/portfolioApi';
 
 export default function AdminResume() {
   const [file, setFile] = useState(null);
@@ -36,33 +37,14 @@ export default function AdminResume() {
     setStatus('loading');
     setMessage('');
 
-    const formData = new FormData();
-    formData.append('resume', file);
-
-    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-
     try {
-      const response = await fetch(`${baseUrl}/resume/upload`, {
-        method: 'POST',
-        headers: {
-          'x-admin-key': adminKey,
-        },
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus('success');
-        setMessage(data.message || 'Resume uploaded successfully.');
-      } else {
-        setStatus('error');
-        setMessage(data.message || 'Upload failed.');
-      }
+      const data = await uploadResume(file, adminKey);
+      setStatus('success');
+      setMessage(data.message || 'Resume uploaded successfully.');
     } catch (error) {
       console.error('Upload error:', error);
       setStatus('error');
-      setMessage('Network error occurred during upload.');
+      setMessage(error.message || 'Network error occurred during upload.');
     }
   };
 

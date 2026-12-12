@@ -7,8 +7,9 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://portfolio.vivekkpatil.me'
-];
+  'https://portfolio.vivekkpatil.me',
+  process.env.CLIENT_ORIGIN
+].filter(Boolean);
 
 app.use(cors({
   origin: function (origin, callback) {
@@ -22,6 +23,10 @@ app.use(cors({
 
 app.use(express.json());
 
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
 
 
 // ==========================================
@@ -30,10 +35,10 @@ app.use(express.json());
 
 const portfolioData = {
   hero: {
-    name: "Vivek Patil",
-    title: "Information Technology Undergraduate",
+    name: "Vivek Rajendra Patil",
+    title: "Final-year B.Tech Information Technology Student",
     tagline:
-      "DSA Problem Solver · Full Stack Developer · AI Enthusiast",
+      "C++ Developer · Full-Stack Engineer · RAG & AI Systems",
 
     leetcode:
       "https://leetcode.com/u/Vivek_1276/",
@@ -54,8 +59,8 @@ const portfolioData = {
       "Nashik, Maharashtra",
 
     stats: {
-      leetcodeSolved: "340+",
-      maxRating: "1522",
+      leetcodeSolved: "600+",
+      maxRating: "1679",
       codechef: "2-Star",
       cgpa: "8.39"
     }
@@ -63,50 +68,58 @@ const portfolioData = {
 
   about: {
     summary:
-      "Dedicated Information Technology undergraduate with strong Computer Science fundamentals, algorithmic problem-solving skills, and a passion for web development. Adaptable team player with keen interest in emerging technologies, DSA, system design, and real-world performance optimization."
+      "Final-year B.Tech Information Technology undergraduate with an 8.39 CGPA, specializing in C++, full-stack MERN development, and RAG-based AI systems. Solved 600+ DSA problems, reaching a LeetCode max rating of 1679, and built containerized, low-latency applications using Docker, REST APIs, and vector databases."
   },
 
   skills: [
     {
       category: "Languages",
       items: [
-        "C",
         "C++",
-        "Java",
+        "C",
         "Python",
-        "JavaScript"
+        "JavaScript (ES6+)",
+        "SQL"
       ]
     },
     {
-      category: "Web Development",
+      category: "Web & Backend",
       items: [
-        "ReactJS",
-        "NodeJS",
-        "Express",
-        "TailwindCSS",
-        "HTML/CSS"
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "RESTful APIs",
+        "Tailwind CSS",
+        "JWT",
+        "OAuth 2.0",
+        "Passport.js"
       ]
     },
     {
-      category: "AI / ML",
+      category: "Databases & DevOps",
       items: [
-        "Scikit-learn",
-        "NLTK",
-        "Pandas",
-        "Matplotlib",
-        "Seaborn"
-      ]
-    },
-    {
-      category: "Tools & Databases",
-      items: [
+        "MongoDB",
+        "MySQL",
+        "PostgreSQL",
+        "Docker",
+        "Linux (WSL2)",
         "Git",
         "GitHub",
-        "MySQL",
-        "MongoDB",
-        "Power BI",
-        "Postman",
-        "CI/CD"
+        "CI/CD",
+        "k6"
+      ]
+    },
+    {
+      category: "AI / ML & Data",
+      items: [
+        "RAG",
+        "ChromaDB",
+        "Gemini API",
+        "LangChain",
+        "Scikit-learn",
+        "Pandas",
+        "NLTK",
+        "Power BI"
       ]
     }
   ],
@@ -114,37 +127,13 @@ const portfolioData = {
   experience: [
     {
       id: 1,
-      role: "Student Contributor",
-      org: "GirlScript Summer of Code '25",
-      type: "Open Source",
-      period: "Sep 2025 – Oct 2025",
-      points: [
-        "Contributed to multiple open-source repositories by fixing bugs, improving UI components, and adding new features.",
-        "Collaborated with project maintainers through GitHub PRs, issue discussions, and community channels.",
-        "Achieved Hacktoberfest 2025 Super Contributor status."
-      ]
-    },
-    {
-      id: 2,
-      role: "Trainee Intern",
-      org: "Edunet-Shell Skills4Future (AICTE)",
+      role: "Data Analytics Trainee Intern",
+      org: "Edunet Foundation – AICTE Skills4Future Program",
       type: "Internship",
       period: "Dec 2024 – Jan 2025",
       points: [
-        "Built a project-based course on Email Marketing trends using unsupervised learning and NLP.",
-        "Collected, cleaned, and pre-processed email marketing data for trend analysis.",
-        "Built an interactive Power BI dashboard with custom DAX measures to uncover open rates, CTR, and campaign trends."
-      ]
-    },
-    {
-      id: 3,
-      role: "Media & Content Coordinator",
-      org: "Star 24 Fast News",
-      type: "Extracurricular",
-      period: "2023 – 2024",
-      points: [
-        "Managed Instagram and Facebook content for a live news channel.",
-        "Handled news posting, video editing, interview coverage, and on-ground journalism."
+        "Performed exploratory data modeling and unsupervised NLP clustering on Indian email marketing datasets using Python and Scikit-learn.",
+        "Built an interactive Power BI dashboard tracking campaign engagement metrics, open-rate trends, and customer segmentation insights."
       ]
     }
   ],
@@ -152,65 +141,64 @@ const portfolioData = {
   projects: [
     {
       id: 1,
-      name: "Deepfake Detection App",
-      subtitle: "AI Image Verification System",
+      name: "CodeForge",
+      subtitle: "AI Coding Platform",
       stack: [
-        "Streamlit",
-        "Deep Learning",
-        "Gemini API",
-        "CNN"
+        "React",
+        "Express",
+        "MongoDB",
+        "Docker",
+        "Gemini API"
       ],
-      period: "Jan 2026",
+      liveDemo: "https://codeforge.vivekkpatil.me",
+      github: "https://github.com/Vivekk4824",
       description:
-        "AI-powered application to detect deepfake images using Deep Learning and LLM-based analysis. Processed 1000+ images with augmentation, pixel-level analysis, and metadata-based validation.",
+        "Built a full-stack online IDE with Monaco Editor, multi-language code execution, and an AI assistant for code generation, debugging, optimization, and language conversion.",
       highlights: [
-        "CNN architecture for image classification",
-        "LLM-based reasoning via Gemini API",
-        "Optimized inference on 1000+ images",
-        "Metadata & pixel-level validation"
+        "Used Docker-based warm pooling to eliminate cold-start container overhead.",
+        "Load-tested APIs with k6 at 5 concurrent VUs, reaching 389ms p95 latency on validated endpoints.",
+        "Secured sandboxed execution with Passport.js Google and GitHub OAuth 2.0, rate limiting, and per-user quotas."
       ]
     },
 
     {
       id: 2,
-      name: "VruddhSeva",
-      subtitle:
-        "Senior Citizen Assistance Mobile App",
+      name: "Memora",
+      subtitle: "AI Decision Intelligence Platform",
       stack: [
-        "React Native",
-        "Firebase",
-        "Maps",
-        "FCM"
+        "Python",
+        "Streamlit",
+        "ChromaDB",
+        "Gemini API"
       ],
-      period: "Oct 2025",
+      github: "https://github.com/Vivekk4824/memora",
       description:
-        "Cross-platform mobile app for senior citizens featuring healthcare support, medicine reminders, emergency SOS alerts, real-time notifications, and community assistance modules.",
+        "Architected a Retrieval-Augmented Generation pipeline that ingests Slack threads, Gmail messages, and technical documents into a unified semantic knowledge base.",
       highlights: [
-        "Cross-platform React Native build",
-        "Emergency SOS with real-time alerts",
-        "Medicine reminders & scheduling",
-        "Firebase backend & FCM notifications"
+        "Implemented vector indexing and semantic ranking with ChromaDB.",
+        "Used Gemini API to generate answers with inline citations.",
+        "Traced business and architectural decisions back to primary sources."
       ]
     },
 
     {
       id: 3,
-      name: "ReadMyPDF",
-      subtitle: "PDF Query Web App",
+      name: "VendorMap",
+      subtitle: "GIS-Based Vendor Zoning System",
       stack: [
-        "Streamlit",
-        "OpenAI",
-        "FAISS",
-        "RAG"
+        "React",
+        "FastAPI",
+        "PostgreSQL",
+        "GeoPandas",
+        "Scikit-learn"
       ],
-      period: "2025",
+      github: "https://github.com/Vivekk4824/final-yr-project",
       description:
-        "Streamlit application allowing users to upload PDFs and query them using natural language, powered by FAISS vector embeddings and LLM-based retrieval QA.",
+        "Developed a GIS-enabled decision support platform for vendor management, location recommendations, and administrative allocation workflows, processing 308 municipal zone records with 258 GIS-usable spatial references.",
       highlights: [
-        "RAG system with FAISS vector search",
-        "Chunking strategy for large documents",
-        "Semantic search with embedding indexing",
-        "Reduced query latency via optimized retrieval"
+        "Built a Weighted MCDA recommendation engine with 100% top-ranked location stability across 224 sensitivity scenarios and 99.77% mean rank correlation.",
+        "Validated with 69 backend and 58 frontend test passes, plus 14 WhatsApp integration tests.",
+        "Completed computational geometry validation for 10 pilot vending slots."
       ]
     }
   ],
@@ -218,33 +206,23 @@ const portfolioData = {
   achievements: [
     {
       icon: "🏆",
-      title: "340+ LeetCode Problems",
-      desc: "Max rating of 1522 on LeetCode"
-    },
-    {
-      icon: "⭐",
-      title: "CodeChef 2-Star",
-      desc: "Consistent competitive programmer"
-    },
-    {
-      icon: "🚀",
-      title: "4th Rank – CodeMaze",
-      desc: "TELEKINESIS 2026 at KKWIEER (Jan 2026)"
-    },
-    {
-      icon: "🌍",
-      title: "NASA Space Apps 2025",
-      desc: "Built weather forecasting solution (Team Etoile)"
-    },
-    {
-      icon: "💡",
-      title: "Smart India Hackathon 2024",
-      desc: "Team Lead – Team StationMaster"
+      title: "Competitive Programming",
+      desc: "Solved 600+ LeetCode problems (max rating: 1679) and achieved a 2-Star rating on CodeChef."
     },
     {
       icon: "🌐",
-      title: "Hacktoberfest Super Contributor",
-      desc: "Quality PRs merged in 2025"
+      title: "Open Source Contributions",
+      desc: "Hacktoberfest 2025 Super Contributor; ranked 319 in GirlScript Summer of Code 2025 with 11 merged PRs and 101 contribution points."
+    },
+    {
+      icon: "🚀",
+      title: "Odoo Hackathon 2026 Grand Finalist",
+      desc: "Built and deployed a full-stack HR and payroll solution during a 24-hour onsite coding finale."
+    },
+    {
+      icon: "📜",
+      title: "Postman API Fundamentals Student Expert",
+      desc: "Verified proficiency in REST API testing, request workflows, and automated scripting."
     }
   ],
 
@@ -276,11 +254,12 @@ const portfolioData = {
       score: "CGPA: 8.39",
       courses: [
         "Data Structures",
-        "Algorithms",
-        "OS",
+        "Analysis of Algorithms",
+        "Operating Systems",
+        "Databases",
+        "Cloud Computing",
+        "Big Data Analytics",
         "Machine Learning",
-        "Computer Organisation",
-        "Databases"
       ]
     },
 
@@ -288,7 +267,7 @@ const portfolioData = {
       degree:
         "Higher Secondary Certificate (Class XII)",
       institution:
-        "Amro Junior College, Vilholi",
+        "Amro Junior College of Arts, Science & Commerce",
       location: "Nashik, India",
       period: "Jul 2022 – Mar 2023",
       score: "72.83%",
@@ -302,7 +281,7 @@ const portfolioData = {
         "St. Lawrence High School & Jr. College",
       location: "Nashik, India",
       period: "Jun 2020 – May 2021",
-      score: "80%",
+      score: "80.00%",
       courses: []
     }
   ]
@@ -374,6 +353,11 @@ app.use(
 app.get("/", (req, res) => {
   res.json({
     message: "Vivek Portfolio API is running"
+  });
+
+  app.use((err, req, res, next) => {
+    console.error("Unhandled server error:", err);
+    res.status(500).json({ message: "Internal server error" });
   });
 });
 

@@ -55,6 +55,32 @@ export default function Projects({ projects }) {
                 ))}
               </div>
 
+              {(project.liveDemo || project.github) && (
+                <div className="project-links">
+                  {project.liveDemo && (
+                    <a
+                      className="project-link"
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
+
+                  {project.github && (
+                    <a
+                      className="project-link"
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              )}
+
               <ul className="project-highlights">
                 {project.highlights.map(
                   (highlight, highlightIndex) => (

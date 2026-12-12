@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getLeetCodeStats } from "../services/portfolioApi";
 
 export default function useLeetCode() {
   const [stats, setStats] = useState(null);
@@ -7,16 +8,7 @@ export default function useLeetCode() {
   useEffect(() => {
     async function fetchStats() {
       try {
-        const baseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
-        const response = await fetch(`${baseUrl}/leetcode`);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch LeetCode stats");
-        }
-
-        const data = await response.json();
-
-        setStats(data);
+        setStats(await getLeetCodeStats());
       } catch (error) {
         console.error(
           "LeetCode stats error:",

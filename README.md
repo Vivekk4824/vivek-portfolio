@@ -1,6 +1,6 @@
-# Vivek Patil – Portfolio Website
+# Vivek Patil - Portfolio Website
 
-A DSA/developer-themed personal portfolio with a React frontend and Node.js + Express backend.
+A DSA/developer-themed personal portfolio with a React frontend and Node.js + Express backend. The frontend and backend are independent applications under `client/` and `server/`; the repository root only provides convenience scripts.
 
 ## Tech Stack
 - **Frontend**: React (Vite), CSS Variables, JetBrains Mono + Inter
@@ -10,8 +10,8 @@ A DSA/developer-themed personal portfolio with a React frontend and Node.js + Ex
 ## Project Structure
 ```
 vivek-portfolio/
-├── client/          # React (Vite) frontend (includes React Router SPA routing)
-├── server/          # Express backend (serves portfolio data, LeetCode stats, resume upload/download)
+├── client/          # React/Vite frontend and browser API client
+├── server/          # Express API, portfolio data, LeetCode integration, resume service
 └── README.md
 ```
 
@@ -35,27 +35,32 @@ VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
 ### 2. Running Locally
-Open two terminal windows:
+
+Install dependencies once in each application:
+```bash
+npm --prefix server install
+npm --prefix client install
+```
+
+Run the applications in separate terminals:
 
 **Terminal 1 (Backend):**
 ```bash
-cd server
-npm install
-npm run dev
+npm run dev:server
 ```
 Backend runs on `http://localhost:5000`
 
 **Terminal 2 (Frontend):**
 ```bash
-cd client
-npm install
-npm run dev
+npm run dev:client
 ```
 Frontend runs on `http://localhost:5173`
 
+The root scripts also expose `npm run build`, `npm run lint`, and `npm start` for the client build, client lint, and production API server respectively.
+
 ## Features & Routing
 
-- **Public Portfolio**: Accessible at `/`. Shows data fetched from the backend.
+- **Public Portfolio**: Accessible at `/`. Shows data fetched from `GET /api/portfolio`.
 - **Admin Resume Upload**: Accessible at `/admin/resume`. This page allows authorized users to upload a new resume PDF (max 5MB).
 - **Authentication**: The resume upload endpoint (`POST /api/resume/upload`) requires the `x-admin-key` header to match the `ADMIN_KEY` backend environment variable. The frontend does not hardcode this secret; it is entered dynamically on the admin page.
 
@@ -76,7 +81,7 @@ This repository is structured for full-stack deployment:
 - **Environment Variables**: 
   - `PORT`: Automatically provided by the platform (Express is configured to use it).
   - `ADMIN_KEY`: Set your secure admin key for the resume upload endpoint.
-- **CORS**: The backend is configured to accept requests from `http://localhost:5173` and `https://portfolio.vivekkpatil.me`. Update `allowedOrigins` in `server/server.js` if your frontend URL changes.
+- **CORS**: The backend accepts local development, the current production domain, and the optional `CLIENT_ORIGIN` environment variable. Set `CLIENT_ORIGIN` when the frontend is deployed at another URL.
 
 ### ⚠️ Important Deployment Limitations: Resume Storage
 Currently, the backend uses `multer.diskStorage` to save uploaded resumes directly to the local filesystem (`server/uploads/resume.pdf`). 
@@ -85,4 +90,4 @@ Currently, the backend uses `multer.diskStorage` to save uploaded resumes direct
 - **Solution**: To make uploaded resumes persist in production, you must transition to a cloud storage service like AWS S3, Cloudinary, or Firebase Storage. You can update `server/middleware/uploadMiddleware.js` to upload directly to cloud storage instead of the local disk.
 
 ## Customisation
-All portfolio data lives in `server/server.js` under `portfolioData`. Edit fields there to update the site content.
+Portfolio content is served by the backend from `portfolioData` in `server/server.js`. Edit that object to update the public site without changing frontend components.

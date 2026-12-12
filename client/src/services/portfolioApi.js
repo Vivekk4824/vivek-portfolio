@@ -1,31 +1,50 @@
-const API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+export const API_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
-export async function getPortfolio() {
-  const response = await fetch(`${API_URL}/portfolio`);
+async function request(path, options) {
+  const response = await fetch(`${API_URL}${path}`, options);
 
   if (!response.ok) {
-    throw new Error("Failed to fetch portfolio data");
+    let message = `Request failed with status ${response.status}`;
+
+    try {
+      const body = await response.json();
+      message = body.message || message;
+    } catch {
+      // Keep the HTTP status when the server does not return JSON.
+    }
+
+    throw new Error(message);
   }
 
   return response.json();
+}
+
+export async function getPortfolio() {
+  return request("/portfolio");
 }
 
 export async function getHero() {
-  const response = await fetch(`${API_URL}/portfolio/hero`);
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch hero data");
-  }
-
-  return response.json();
+  return request("/portfolio/hero");
 }
 
 export async function getProjects() {
-  const response = await fetch(`${API_URL}/portfolio/projects`);
+  return request("/portfolio/projects");
+}
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch projects");
-  }
+export async function getLeetCodeStats() {
+  return request("/leetcode");
+}
 
-  return response.json();
+export async function uploadResume(file, adminKey) {
+  const formData = new FormData();
+  formData.append("resume", file);
+
+  return request("/resume/upload", {
+    method: "POST",
+    headers: {
+      "x-admin-key": adminKey
+    },
+    body: formData
+  });
 }

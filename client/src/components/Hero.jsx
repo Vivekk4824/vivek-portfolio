@@ -135,6 +135,15 @@ export default function Hero({ hero }) {
             GitHub ↗
           </a>
 
+          <a
+            className="btn-outline"
+            href={hero.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+
         </div>
 
       </div>
